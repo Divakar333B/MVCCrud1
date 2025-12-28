@@ -1,0 +1,43 @@
+﻿@model IEnumerable<MVCCrud1.Models.IPL>
+
+<h2>IPL Teams</h2>
+
+<a asp-action="Create" class="btn btn-primary">Add New Team</a>
+
+<br />
+<br />
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Team Name</th>
+            <th>Year</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.id</td>
+                <td>@item.TeamName</td>
+                <td>@item.year</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-warning">
+                        Edit
+                    </a>
+                    @* <a asp-action="DeleteConfirm" asp-route-id="@item.id" class="btn btn-danger">
+                        Delete
+                    </a> *@
+                    <a asp-action="DeleteConfirm" asp-route-id="@item.id"
+                       class="btn btn-danger"
+                       onclick="return confirm('Are you sure to delete?')">
+                        Delete
+                    </a>
+                </td>
+               
+            </tr>
+        }
+    </tbody>
+</table>

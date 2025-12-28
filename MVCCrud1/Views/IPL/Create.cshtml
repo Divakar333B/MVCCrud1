@@ -1,0 +1,26 @@
+﻿@model MVCCrud1.Models.IPL
+
+@{
+    ViewData["Title"] = "Create IPL";
+}
+
+<h2>Add IPL Team</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="form-group">
+        <label>Team Name</label>
+        <input asp-for="TeamName" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Year</label>
+        <input asp-for="year" class="form-control" />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>
